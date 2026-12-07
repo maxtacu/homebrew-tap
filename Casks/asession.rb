@@ -4,21 +4,21 @@ cask "asession" do
 
   on_macos do
     on_arm do
-      sha256 "d718a74081a381087ca34657f0073b651530c8a0c83323d75ea84fa65363ea8a"
+      sha256 "ad75a17da60dba0e332dd6b26fa1969d8860e17461f9b5fe863be3110442989f"
       url "https://github.com/maxtacu/asession/releases/download/v#{version}/asession_#{version}_darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "a99a8711c7cd69b96a597ad125be4956a7805d5238f0e187d4d0165db5fe4e66"
+      sha256 "db56b05ede1665b1b9e5a045dcac6fe42af431ccb30108d178aa08e56d0a99ed"
       url "https://github.com/maxtacu/asession/releases/download/v#{version}/asession_#{version}_darwin_amd64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "f1bc980d614ce047d79eae6ce7ae26b758f67332ed194728d04df1040e4f4531"
+      sha256 "47aca65032d7d57bc149b5dfc180bc3712373620121863d8d21083f4a9e61083"
       url "https://github.com/maxtacu/asession/releases/download/v#{version}/asession_#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "37efc3f9d42c2d7d356635232780e07a82bf4d97deb8fa6df7d0a66c9d3e1db0"
+      sha256 "354244d1395eb4cdfeb1b245431ea14fd4c7eaadae800a1e1528bcfc45faf6da"
       url "https://github.com/maxtacu/asession/releases/download/v#{version}/asession_#{version}_linux_amd64.tar.gz"
     end
   end
@@ -32,6 +32,10 @@ cask "asession" do
   end
 
   binary "asession"
+
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/asession"]
+  end
 
   zap :not_required
 end
